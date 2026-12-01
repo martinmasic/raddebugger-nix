@@ -28,7 +28,7 @@
         inherit version;
         src = raddebugger;
 
-        nativeBuildInputs = with pkgs; [ llvmPackages.bintools pkg-config makeWrapper ];
+        nativeBuildInputs = with pkgs; [ llvmPackages.bintools pkg-config makeWrapper copyDesktopItems ];
         buildInputs = with pkgs; [ freetype libx11 libxext libxfixes libxrandr libGL ];
 
         dontStrip = true; # keep debug info for the crash handler's callstacks
@@ -61,6 +61,14 @@
           platforms = [ system ];
           mainProgram = target;
         };
+
+        desktopItems = lib.optional (target == "raddbg") (pkgs.makeDesktopItem {
+          name = "raddbg";
+          desktopName = "RAD Debugger";
+          comment = "Native, user-mode, multi-process graphical debugger";
+          exec = "raddbg %F";
+          categories = [ "Development" "Debugger" ];
+        });
       };
     in
     {
